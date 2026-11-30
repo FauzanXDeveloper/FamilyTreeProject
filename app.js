@@ -81,11 +81,28 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  function nameVariants(name) {
+    const lower = name.toLowerCase();
+    const stripped = lower.replace(/^(daun|buah|akar|batang|pokok|bunga|ibu|kayu|rumput)\s+/, "");
+    return [lower, stripped];
+  }
+
+  function mentionsHerb(text, name) {
+    return nameVariants(name).some((variant) => {
+      const escaped = variant.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(text);
+    });
+  }
+
   function buildQuestions(pool, count) {
     return shuffle(pool)
       .slice(0, count)
       .map((herb) => {
-        const distractors = shuffle(HERBS.filter((candidate) => candidate.no !== herb.no)).slice(0, 3);
+        const questionText = `${herb.kegunaan} ${herb.kaedah}`.toLowerCase();
+        const distractorPool = HERBS.filter((candidate) => {
+          return candidate.no !== herb.no && !mentionsHerb(questionText, candidate.nama);
+        });
+        const distractors = shuffle(distractorPool).slice(0, 3);
         return {
           herb,
           options: shuffle([herb, ...distractors])
