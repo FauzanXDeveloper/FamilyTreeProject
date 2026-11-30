@@ -4,6 +4,8 @@ Kuiz mengenal herba dalam **Bahasa Melayu**, berdasarkan gambar, kegunaan dan ka
 
 **Laman web:** https://fauzanxdeveloper.github.io/FamilyTreeProject/
 
+**QR code:** [qr-kuiz-herba.png](qr-kuiz-herba.png)
+
 ## Ciri-ciri
 
 - 27 herba daripada buku *Siri Pengajian Pengubatan Islam (Jilid 2)*

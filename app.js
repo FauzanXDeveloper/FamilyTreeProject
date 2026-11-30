@@ -161,6 +161,7 @@
         </div>
 
         <button type="button" class="btn btn-primary btn-block" id="start-btn">Mula Kuiz</button>
+        <button type="button" class="btn btn-ghost" id="share-quiz-btn">${ICONS.share}<span>Kongsi pautan kuiz</span></button>
         <p class="fineprint">Setiap soalan ada 4 pilihan jawapan. Pilih satu jawapan yang betul.</p>
         <p class="fineprint">Kuiz ini untuk tujuan pendidikan, bukan nasihat perubatan.</p>
       </section>
@@ -384,10 +385,7 @@
     return location.origin + location.pathname.replace(/index\.html$/, "");
   }
 
-  function shareScore() {
-    const total = state.questions.length;
-    const pct = total ? Math.round((state.score / total) * 100) : 0;
-    const text = `Saya dapat ${state.score}/${total} (${pct}%) dalam Kuiz Herba! Cuba uji pengetahuan anda:`;
+  function shareContent(text) {
     const url = currentUrl();
 
     if (navigator.share) {
@@ -398,6 +396,16 @@
     }
 
     window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");
+  }
+
+  function shareScore() {
+    const total = state.questions.length;
+    const pct = total ? Math.round((state.score / total) * 100) : 0;
+    shareContent(`Saya dapat ${state.score}/${total} (${pct}%) dalam Kuiz Herba! Cuba uji pengetahuan anda:`);
+  }
+
+  function shareQuiz() {
+    shareContent(`Cuba Kuiz Herba — kenal herba daripada gambar, kegunaan dan kaedah rawatan. Ada ${HERBS.length} herba dan 4 pilihan jawapan:`);
   }
 
   app.addEventListener("click", (event) => {
@@ -431,6 +439,9 @@
         break;
       case "share-btn":
         shareScore();
+        break;
+      case "share-quiz-btn":
+        shareQuiz();
         break;
       case "home-btn":
         state.screen = "start";
